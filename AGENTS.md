@@ -2,7 +2,7 @@
 
 ## Layout
 
-The solution lives under `MaskURL/`; run `dotnet build` and `dotnet test` from that directory. After cloning, enable the pre-commit source-encoding check once with `git config core.hooksPath tools/git-hooks`. Projects: `MaskURL/` (WPF shell), `MaskURL.Core/` (generation logic — the single test seam), `MaskURL.Core.Tests/`, `MaskURL.Cli/` (console surface for the docs/testing.md probe), and `MaskURL.Forwarder/` (reference Forwarder host; deployment notes in `docs/forwarder.md`).
+The solution lives under `MaskURL/`; run `dotnet build` and `dotnet test` from that directory. After cloning, enable the pre-commit source-encoding check once with `git config core.hooksPath tools/git-hooks`. Tool-written sources may land LF; `python3 tools/check-source-encoding.py --fix` restores the convention after edits (the hook and CI stay strict). Projects: `MaskURL/` (WPF shell), `MaskURL.Core/` (generation logic — the single test seam), `MaskURL.Core.Tests/`, `MaskURL.Cli/` (console surface for the docs/testing.md probe), and `MaskURL.Forwarder/` (reference Forwarder host; deployment notes in `docs/forwarder.md`).
 
 ## Agent skills
 
