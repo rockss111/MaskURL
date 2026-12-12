@@ -1,6 +1,6 @@
 # 🎭 MaskURL Tool
 
-**MaskURL** is a stealthy URL obfuscation tool that allows users to mask any real URL behind a fake-looking domain. It's built for educational, penetration testing, and demonstration purposes — helping you understand how social engineering tricks like URL masking work.
+**MaskURL** is a stealthy URL obfuscation tool that hides a real destination (the Original URL) behind a trusted-appearing Mask host. It's built for educational, penetration testing, and demonstration purposes — helping you understand how social engineering tricks like URL masking work.
 
 ---
 
@@ -9,7 +9,7 @@
 ---
 ## 🚀 Features
 
-- 🔐 Masks real URLs behind fake domains (e.g., make a `serveo.net` link look like `instagram.com`)
+- 🎭 Hides the Original URL in a percent-encoded Encoded destination parameter on a trusted-appearing Mask host — no userinfo (`@`) trick, plus cosmetic Trust parameters and a fresh Per-link token on every link
 - 🧼 Clean WPF GUI with XAML design (C#)
 - 🧠 Smart formatting to prevent broken URLs
 - ⚠️ Warns users about malformed inputs
@@ -22,11 +22,8 @@
 **Original URL:**
 https://your-tunnel-url.serveo.net/login
 
-**Fake Domain:**
-instagram.com
-
-**Masked Output:**
-https://instagram.com@your-tunnel-url.serveo.net/login
+**Masked Output** (shape; every link carries its own Per-link token and Trust parameters):
+https://apis.google.com/c9388f7f38e6f5c4?encoded_url=https%3A%2F%2Fyour-tunnel-url.serveo.net%2Flogin&session_id=sess_786e2e6ad17ef50e&auth_token=d65a68addaf85aea9812291c60ebe514&cookie_id=ck_3ed1abe0b85d&status=verified
 
 ---
 
@@ -49,10 +46,9 @@ https://instagram.com@your-tunnel-url.serveo.net/login
 ## 📂 How to Use
 
 1. Open the tool.
-2. Enter your real/original URL.
-3. Enter the fake domain name (e.g., `snapchat.com`).
-4. Hit `Generate Masked URL`.
-5. Copy the output and use responsibly.
+2. Paste your Original URL.
+3. Hit `Generate Masked URL`.
+4. Copy the Masked URL and use responsibly.
 
 ---
 

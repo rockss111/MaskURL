@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Windows;
+using MaskURL.Core;
 
 namespace MaskURLTool
 {
@@ -12,29 +13,13 @@ namespace MaskURLTool
 
         private void btnGenerate_Click(object sender, RoutedEventArgs e)
         {
-            // Grab user input
-            string original = txtOriginal.Text.Trim();
-            string fake = txtFake.Text.Trim();
-
-            fake = fake.Replace("https://", "").Replace("http://", "").Replace("/", "");
-
-            if (string.IsNullOrEmpty(original) || string.IsNullOrEmpty(fake))
-            {
-                MessageBox.Show("Both fields are required!", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
             try
             {
-                Uri realUri = new Uri(original);
-
-                string maskedUrl = $"https://{fake}@{realUri.Host}{realUri.PathAndQuery}";
-
-                txtOutput.Text = maskedUrl;
+                txtOutput.Text = MaskedUrlGenerator.Generate(txtOriginal.Text);
             }
-            catch (Exception ex)
+            catch (ArgumentException ex)
             {
-                MessageBox.Show($"Invalid original URL.\n\n{ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(ex.Message, "Check your input", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
     }

@@ -5,6 +5,10 @@ VisualStudioVersion = 17.13.35931.197 d17.13
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MaskURL", "MaskURL\MaskURL.csproj", "{4D676CE1-966E-415B-85F2-4A368C735C3C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MaskURL.Core", "MaskURL.Core\MaskURL.Core.csproj", "{14835CD7-26F5-462A-BE19-DE15C2A34E24}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MaskURL.Core.Tests", "MaskURL.Core.Tests\MaskURL.Core.Tests.csproj", "{A6DF7D3F-5C9A-4FC2-9E49-18725B0DED4F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +19,14 @@ Global
 		{4D676CE1-966E-415B-85F2-4A368C735C3C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4D676CE1-966E-415B-85F2-4A368C735C3C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4D676CE1-966E-415B-85F2-4A368C735C3C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{14835CD7-26F5-462A-BE19-DE15C2A34E24}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{14835CD7-26F5-462A-BE19-DE15C2A34E24}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{14835CD7-26F5-462A-BE19-DE15C2A34E24}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{14835CD7-26F5-462A-BE19-DE15C2A34E24}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A6DF7D3F-5C9A-4FC2-9E49-18725B0DED4F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A6DF7D3F-5C9A-4FC2-9E49-18725B0DED4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A6DF7D3F-5C9A-4FC2-9E49-18725B0DED4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A6DF7D3F-5C9A-4FC2-9E49-18725B0DED4F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
