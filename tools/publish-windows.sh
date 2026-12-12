@@ -13,6 +13,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT_DIR="${1:-}"
 [ -n "$OUT_DIR" ] || { echo "usage: publish-windows.sh <output-dir>" >&2; exit 2; }
+OUT_DIR="${OUT_DIR%/}"  # a trailing slash would break the single-file compare below
 command -v dotnet >/dev/null 2>&1 || { echo "publish: dotnet not found" >&2; exit 2; }
 
 mkdir -p "$OUT_DIR"
@@ -34,4 +35,5 @@ if [ "$COUNT" -ne 1 ] || [ "$(printf '%s\n' "$FILES")" != "$OUT_DIR/MaskURL.exe"
   printf '%s\n' "$FILES" >&2
   exit 1
 fi
-echo "publish: $OUT_DIR/MaskURL.exe ($(du -h "$OUT_DIR/MaskURL.exe" | cut -f1)) is the single self-contained artifact"
+echo "publish: $OUT_DIR/MaskURL.exe ($(du -h "$OUT_DIR/MaskURL.exe" | cut -f1)) is the single self-contained artifact
+"
