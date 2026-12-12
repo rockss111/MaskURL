@@ -1,7 +1,8 @@
 #!/bin/sh
-# Pre-commit standing check: the source encoding convention enforced by
-# tools/check-source-encoding.py. Enable once per clone with:
+# Pre-commit standing checks: the source encoding convention and the glossary
+# vocabulary, enforced by tools/check-source-encoding.py and
+# tools/check-glossary-terms.py. Enable once per clone with:
 #   git config core.hooksPath tools/git-hooks
-# Skipped with a note when python3 is absent; CI runs the same check regardless.
-command -v python3 >/dev/null 2>&1 || { echo "note: python3 not found; skipping source-encoding check"; exit 0; }
-python3 tools/check-source-encoding.py
+# Skipped with a note when python3 is absent; CI runs the same checks regardless.
+command -v python3 >/dev/null 2>&1 || { echo "note: python3 not found; skipping standing checks"; exit 0; }
+python3 tools/check-source-encoding.py && python3 tools/check-glossary-terms.py

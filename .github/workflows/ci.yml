@@ -15,6 +15,8 @@ jobs:
           dotnet-version: '8.0.x'
       - name: Check source encoding (CRLF + final newline; UTF-8 BOM in the WPF project)
         run: python3 tools/check-source-encoding.py
+      - name: Check glossary terms (docs avoid GLOSSARY _Avoid_ synonyms)
+        run: python3 tools/check-glossary-terms.py
       - name: Build
         run: dotnet build MaskURL.sln --configuration Release
         working-directory: MaskURL

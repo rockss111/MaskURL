@@ -31,7 +31,7 @@ https://apis.google.com/c9388f7f38e6f5c4?encoded_url=https%3A%2F%2Fyour-tunnel-u
 
 ## 🔁 Reference Forwarder
 
-Masked links only hand over for real on a mask host you control. `MaskURL.Forwarder` is the reference server to stand up on one: it waits the configured delay silently, then delivers the payload with a bare redirect — no interstitial, no page, nothing rendered on the clicker's PC. Scanner cloaking is an optional flag, off by default.
+Masked links only hand over for real on a mask host you control. `MaskURL.Forwarder` is the reference server to stand up on one: it waits the configured delay silently, then delivers the payload with a bare redirect — no page ever opens on the clicker's PC. Scanner cloaking is an optional flag, off by default.
 
 Deployment notes, options, and a local smoke test live in [`docs/forwarder.md`](docs/forwarder.md).
 
