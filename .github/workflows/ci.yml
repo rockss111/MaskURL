@@ -13,6 +13,31 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
+      - name: Check WPF source encoding (UTF-8 BOM + CRLF + final newline)
+        run: |
+          python3 - <<'EOF'
+          import subprocess, sys
+          files = [f for f in subprocess.run(
+              ['git', 'ls-files', 'MaskURL/MaskURL'],
+              capture_output=True, text=True).stdout.split()
+              if f.endswith(('.cs', '.xaml'))]
+          bad = []
+          for f in files:
+              b = open(f, 'rb').read()
+              problems = []
+              if not b.startswith(b'\xef\xbb\xbf'):
+                  problems.append('missing UTF-8 BOM')
+              body = b[3:] if b.startswith(b'\xef\xbb\xbf') else b
+              if body.replace(b'\r\n', b'').find(b'\n') != -1:
+                  problems.append('LF line ending (repo convention is CRLF)')
+              if not body.endswith(b'\r\n'):
+                  problems.append('missing final newline')
+              if problems:
+                  bad.append((f, problems))
+          for f, p in bad:
+              print(f'::error file={f}::{"; ".join(p)}')
+          sys.exit(1 if bad else 0)
+          EOF
       - name: Build
         run: dotnet build MaskURL.sln --configuration Release
         working-directory: MaskURL
