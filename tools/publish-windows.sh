@@ -35,5 +35,4 @@ if [ "$COUNT" -ne 1 ] || [ "$(printf '%s\n' "$FILES")" != "$OUT_DIR/MaskURL.exe"
   printf '%s\n' "$FILES" >&2
   exit 1
 fi
-echo "publish: $OUT_DIR/MaskURL.exe ($(du -h "$OUT_DIR/MaskURL.exe" | cut -f1)) is the single self-contained artifact
-"
+echo "publish: $OUT_DIR/MaskURL.exe ($(du -h "$OUT_DIR/MaskURL.exe" | cut -f1)) is the single self-contained artifact"
