@@ -11,6 +11,7 @@
 
 - 🎭 Hides the Original URL in a percent-encoded Encoded destination parameter on a trusted-appearing Mask host — no userinfo (`@`) trick, plus cosmetic Trust parameters and a fresh Per-link token on every link
 - 📦 Batch mode: paste one recipient per line and get exactly one uniquely tokenized Masked URL per recipient, with per-row copy and plain-list export (one URL per line) for mail-sending workflows; bad rows are rejected individually with a plain-language message
+- 🔁 Reference Forwarder for a mask host you control: decodes the destination, waits silently, then hands off to the payload — no page ever opens on the clicker's PC; optional scanner cloaking, off by default (see `docs/forwarder.md`)
 - 🧼 Clean WPF GUI with XAML design (C#)
 - 🧠 Smart formatting to prevent broken URLs
 - ⚠️ Warns users about malformed inputs
@@ -25,6 +26,14 @@ https://your-tunnel-url.serveo.net/login
 
 **Masked Output** (shape; every link carries its own Per-link token and Trust parameters):
 https://apis.google.com/c9388f7f38e6f5c4?encoded_url=https%3A%2F%2Fyour-tunnel-url.serveo.net%2Flogin&session_id=sess_786e2e6ad17ef50e&auth_token=d65a68addaf85aea9812291c60ebe514&cookie_id=ck_3ed1abe0b85d&status=verified
+
+---
+
+## 🔁 Reference Forwarder
+
+Masked links only hand over for real on a mask host you control. `MaskURL.Forwarder` is the reference server to stand up on one: it waits the configured delay silently, then delivers the payload with a bare redirect — no interstitial, no page, nothing rendered on the clicker's PC. Scanner cloaking is an optional flag, off by default.
+
+Deployment notes, options, and a local smoke test live in [`docs/forwarder.md`](docs/forwarder.md).
 
 ---
 

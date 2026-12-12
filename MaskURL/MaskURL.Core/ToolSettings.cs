@@ -9,9 +9,13 @@ public sealed record ToolSettings
     /// <summary>Saved Mask host; empty falls back to the stock templates.</summary>
     public string MaskHost { get; init; } = string.Empty;
 
-    /// <summary>Provisional default; the operator configures the real dwell at the Forwarder (#6).</summary>
+    /// <summary>
+    /// Provisional default kept for saved-settings compatibility; the deployed Forwarder
+    /// takes its real dwell from --delay-seconds (see docs/forwarder.md).
+    /// </summary>
     public int HandoffDelaySeconds { get; init; } = 30;
 
+    /// <summary>Provisional default; the deployed Forwarder takes cloaking from --cloaking (docs/forwarder.md).</summary>
     public bool CloakingEnabled { get; init; } = false;
 }
 
