@@ -29,7 +29,7 @@ A random value embedded in every generated masked URL — one per link in a batc
 _Avoid_: nonce, salt
 
 **Link batch**:
-The set of masked URLs produced in one generation run: one masked URL per recipient address, each carrying its own per-link token.
+The set of masked URLs produced in one generation run: one masked URL per recipient address, each carrying its own per-link token. Batch input arrives as one recipient entry per line; an entry that is blank after trimming is not a recipient, so it yields no link and no rejection.
 _Avoid_: bulk run, group links
 
 **Mask host**:
