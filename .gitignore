@@ -1,0 +1,11 @@
+# Build results
+bin/
+obj/
+
+# Visual Studio / VS Code
+.vs/
+*.user
+*.suo
+
+# Rider / IntelliJ
+.idea/
