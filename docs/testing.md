@@ -8,7 +8,9 @@ The operator sends test emails from their own Gmail, Yahoo, Outlook, and AOL mai
 
 ## Scans (agent-run)
 
-After every tool change, the agent submits the generated masked URL to urlscan.io and records the scan verdict and observed redirect chain.
+After every tool change, the agent probes the generated masked URL over HTTP and records the result: status code without redirects (`curl -sS -o /dev/null -w '%{http_code}' <url>`) and the final redirect target with `-L`. Record what was observed; stock-template links are expected to dead-end or bounce to a benign page (see below), so the probe verifies shape and chain, not delivery.
+
+If `URLSCAN_API_KEY` is set in the environment, the agent additionally submits the link to urlscan.io (`POST https://urlscan.io/api/v1/scan/`, key in the `api-key` header) and records the scan verdict. Without a key, anonymous submission returns 401 and the probe above is the standing check — no tool change waits on a key.
 
 ## Known dead behavior with stock templates
 
