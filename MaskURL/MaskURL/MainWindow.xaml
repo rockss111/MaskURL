@@ -52,10 +52,14 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Recipient" Binding="{Binding Recipient}" Width="220"/>
                             <DataGridTextColumn Header="Masked URL" Binding="{Binding MaskedUrl}" Width="*"/>
-                            <DataGridTemplateColumn Header="" Width="90">
+                            <DataGridTemplateColumn Header="" Width="200">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Button Content="Copy" Click="btnCopyRow_Click"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="URL" Click="btnCopyRow_Click"/>
+                                            <Button Content="HTML" Click="btnCopyRowHtml_Click" Margin="4,0,0,0"/>
+                                            <Button Content="Text" Click="btnCopyRowText_Click" Margin="4,0,0,0"/>
+                                        </StackPanel>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
@@ -65,6 +69,9 @@
                     <ListBox Grid.Row="4" Name="lstRejected" Margin="0,10,0,0" MaxHeight="90" Foreground="OrangeRed" BorderBrush="Gray" DisplayMemberPath="Message" Visibility="Collapsed"/>
 
                     <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,10,0,0">
+                        <TextBlock Text="Snippet display text:" Foreground="White" VerticalAlignment="Center"/>
+                        <TextBox Name="txtDisplayText" Width="180" Height="28" Margin="8,0,16,0" VerticalContentAlignment="Center"
+                                 ToolTip="Anchor label for the HTML snippet; leave blank for the innocuous default."/>
                         <Button Name="btnCopyList" Content="Copy plain list" Width="140" Height="30" Click="btnCopyList_Click"/>
                         <Button Name="btnExportList" Content="Export .txt…" Width="120" Height="30" Margin="10,0,0,0" Click="btnExportList_Click"/>
                     </StackPanel>

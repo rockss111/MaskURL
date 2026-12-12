@@ -32,6 +32,10 @@ _Avoid_: nonce, salt
 The set of masked URLs produced in one generation run: one masked URL per recipient address, each carrying its own per-link token. Batch input arrives as one recipient entry per line; an entry that is blank after trimming is not a recipient, so it yields no link and no rejection.
 _Avoid_: bulk run, group links
 
+**Email snippet**:
+The ready-to-paste email body for one Link batch row: an HTML anchor whose deceptive display text wraps the Masked URL's href, plus a plain-text fallback carrying the identical href for clients that strip HTML. The display text is editable; its default label is innocuous — it claims nothing about the destination.
+_Avoid_: email template, mail draft
+
 **Mask host**:
 The trusted-appearing hostname placed in front of a masked URL; a single operator-saved value in the tool's settings. Shipped defaults are unowned reference-tool templates that work as appearance only until the operator swaps in a host they control.
 _Avoid_: cover domain, decoy host, suggestion

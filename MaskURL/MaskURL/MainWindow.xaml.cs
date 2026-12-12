@@ -81,11 +81,20 @@ namespace MaskURLTool
             }
         }
 
-        private void btnCopyRow_Click(object sender, RoutedEventArgs e)
+        private void btnCopyRow_Click(object sender, RoutedEventArgs e) =>
+            CopyFromRow(sender, link => link.MaskedUrl);
+
+        private void btnCopyRowHtml_Click(object sender, RoutedEventArgs e) =>
+            CopyFromRow(sender, link => link.ToEmailSnippet(txtDisplayText.Text).Html);
+
+        private void btnCopyRowText_Click(object sender, RoutedEventArgs e) =>
+            CopyFromRow(sender, link => link.ToEmailSnippet(txtDisplayText.Text).PlainText);
+
+        private void CopyFromRow(object sender, Func<BatchLink, string> part)
         {
             if (sender is FrameworkElement element && element.DataContext is BatchLink link)
             {
-                CopyToClipboard(link.MaskedUrl);
+                CopyToClipboard(part(link));
             }
         }
 
