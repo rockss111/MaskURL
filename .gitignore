@@ -2,6 +2,9 @@
 bin/
 obj/
 
+# Local publish output (tools/publish-windows.sh)
+dist/
+
 # Visual Studio / VS Code
 .vs/
 *.user

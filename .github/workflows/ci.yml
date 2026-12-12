@@ -23,3 +23,52 @@ jobs:
       - name: Test
         run: dotnet test MaskURL.sln --configuration Release --no-build
         working-directory: MaskURL
+
+  package-windows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish single-file self-contained Windows exe
+        run: tools/publish-windows.sh dist
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MaskURL-windows-exe
+          path: dist/MaskURL.exe
+
+  # Clean-machine smoke (docs/testing.md "Packaged-exe smoke"): a fresh Windows
+  # runner that did not build the artifact runs the exe alone, with no runtime
+  # install step — the self-contained exe carries its own runtime.
+  clean-machine-smoke:
+    needs: package-windows
+    runs-on: windows-latest
+    steps:
+      - name: Download packaged exe
+        uses: actions/download-artifact@v4
+        with:
+          name: MaskURL-windows-exe
+          path: smoke
+      - name: Verify the artifact is a single file
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem smoke -Recurse -File
+          if ($files.Count -ne 1 -or $files[0].Name -ne 'MaskURL.exe') {
+            throw "expected exactly one MaskURL.exe, found: $($files.Name -join ', ')"
+          }
+      - name: Launch the exe and confirm it stays alive
+        shell: pwsh
+        run: |
+          # Copy the exe alone into a fresh directory: nothing else beside it,
+          # mirroring what an operator drops on a clean Windows PC.
+          New-Item -ItemType Directory -Path "$env:RUNNER_TEMP\clean" | Out-Null
+          Copy-Item smoke\MaskURL.exe "$env:RUNNER_TEMP\clean\MaskURL.exe"
+          $proc = Start-Process -FilePath "$env:RUNNER_TEMP\clean\MaskURL.exe" -PassThru
+          Start-Sleep -Seconds 20
+          if ($proc.HasExited) {
+            throw "MaskURL.exe exited during startup (exit code $($proc.ExitCode))"
+          }
+          Stop-Process -Id $proc.Id
+          Write-Host 'PASS: MaskURL.exe launched alone and stayed alive for 20s on a clean Windows machine'

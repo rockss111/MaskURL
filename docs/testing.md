@@ -16,6 +16,12 @@ If `URLSCAN_API_KEY` is set in the environment, the agent additionally submits t
 
 After every change touching the Forwarder or the handoff flow, run `tools/probe-forwarder.sh`. It starts the Forwarder on loopback and asserts the expectations documented in `docs/forwarder.md` — silent delayed Handoff with no body, instant decoy for in-range scanners with the dwell reserved for clickers, clean SIGINT/SIGTERM shutdown including in-flight drain — printing PASS/FAIL per check and exiting non-zero if any fails. Record the probe's summary in the change's closing commit message.
 
+## Packaged-exe smoke (clean machine)
+
+The shipped artifact is a single-file self-contained Windows executable: one `MaskURL.exe`, built with `tools/publish-windows.sh <output-dir>`, that runs on any x64 Windows PC with no .NET runtime installed and nothing else beside it. CI produces the exe on every push/PR and smokes it automatically: a fresh `windows-latest` runner — which did not build the artifact — downloads only the exe, copies it alone into a new directory, launches it, and fails the run if the process does not stay alive (a startup crash, e.g. bad XAML, exits immediately). There is no runtime-install step because the exe carries its own runtime.
+
+Operator confirmation on a truly clean PC remains the human check: copy `MaskURL.exe` to a Windows machine with no .NET installed, run it, and confirm the window opens and a Masked URL generates. Record the smoke result (CI run link plus any operator confirmation) in the closing commit message and on the packaging ticket.
+
 ## Known dead behavior with stock templates
 
 Verified 2026-12-12: the shipped default mask hosts (video-faithful google/cloud.google-family templates from the reference tool) do not hand over files — `apiss.google.com` does not resolve, `dialogflow.cloud.google.com/celredirect` returns an empty 200 (403 under browser fetch headers), `apis.google.com/addinnow` 301s to a fixed page, and `www.google.com/url?q=` returns 204. Clicks on stock-template links therefore open a blank tab in every field test. **This is expected, not a tool bug.**

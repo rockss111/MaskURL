@@ -37,6 +37,12 @@ Deployment notes, options, and a local smoke test live in [`docs/forwarder.md`](
 
 ---
 
+## 📦 Run on Windows (no installation)
+
+`MaskURL.exe` is a single-file self-contained executable: copy it to any x64 Windows PC and double-click — no .NET runtime needed, nothing else to install. Grab it from the latest CI artifact (`MaskURL-windows-exe`), or build it yourself with `tools/publish-windows.sh <output-dir>`. The clean-machine smoke procedure lives in [`docs/testing.md`](docs/testing.md).
+
+---
+
 ## ⚠️ Disclaimer
 
 > This tool is strictly for educational, ethical hacking, and cybersecurity awareness purposes.  
