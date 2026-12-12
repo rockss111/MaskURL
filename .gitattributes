@@ -1,3 +1,6 @@
 # Repo originates on Windows: keep working-tree line endings CRLF and let git
 # normalize blobs to LF, so agent-written LF files don't churn whole-file diffs.
 * text=auto eol=crlf
+
+# Shell hooks are executed by a POSIX shell; CRLF would break their shebang line.
+tools/git-hooks/** text eol=lf

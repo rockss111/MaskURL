@@ -1,15 +1,20 @@
 """Repo encoding convention check.
 
 Tracked *.cs/*.xaml files keep CRLF line endings and a final newline everywhere;
-the WPF project (MaskURL/MaskURL) additionally keeps a UTF-8 BOM. Run from the
-repo root; prints GitHub ::error annotations and exits non-zero on violation.
+the WPF project (MaskURL/MaskURL) additionally keeps a UTF-8 BOM. New, not-yet-
+tracked sources are checked too, so an agent-written LF file fails here before
+it ever reaches CI. Run from the repo root; prints GitHub ::error annotations
+and exits non-zero on violation.
 """
 import subprocess
 import sys
 
 def tracked_sources():
+    # --others --exclude-standard adds new-but-not-ignored sources; ignored
+    # build output (bin/obj) stays out of the scan.
     out = subprocess.run(
-        ['git', 'ls-files', '*.cs', '*.xaml'], capture_output=True, text=True).stdout
+        ['git', 'ls-files', '--cached', '--others', '--exclude-standard',
+         '--', '*.cs', '*.xaml'], capture_output=True, text=True).stdout
     return [f for f in out.split() if f]
 
 bad = []
