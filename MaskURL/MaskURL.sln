@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MaskURL.Core", "MaskURL.Cor
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MaskURL.Core.Tests", "MaskURL.Core.Tests\MaskURL.Core.Tests.csproj", "{A6DF7D3F-5C9A-4FC2-9E49-18725B0DED4F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MaskURL.Cli", "MaskURL.Cli\MaskURL.Cli.csproj", "{AF3EAD12-C5AB-4F60-B37F-9111B3B3DB1A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{A6DF7D3F-5C9A-4FC2-9E49-18725B0DED4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A6DF7D3F-5C9A-4FC2-9E49-18725B0DED4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A6DF7D3F-5C9A-4FC2-9E49-18725B0DED4F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF3EAD12-C5AB-4F60-B37F-9111B3B3DB1A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF3EAD12-C5AB-4F60-B37F-9111B3B3DB1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF3EAD12-C5AB-4F60-B37F-9111B3B3DB1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF3EAD12-C5AB-4F60-B37F-9111B3B3DB1A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
