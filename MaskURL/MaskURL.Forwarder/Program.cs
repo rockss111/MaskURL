@@ -92,9 +92,11 @@ var cancellation = new CancellationTokenSource();
 Console.CancelKeyPress += (_, e) => { e.Cancel = true; cancellation.Cancel(); };
 AppDomain.CurrentDomain.ProcessExit += (_, _) => cancellation.Cancel(); // best effort: SIGTERM and friends
 
-// GetContextAsync blocks while idle, so cancelling the token alone would never unblock
-// it; stopping the listener makes the pending call throw and the loop exit cleanly.
-cancellation.Token.Register(listener.Stop);
+// GetContextAsync blocks while idle and never observes the token, so the loop races
+// it against a cancellation task. Deliberately NOT listener.Stop(): stopping the
+// listener completes unresponded contexts with a bare default response, which would
+// rob in-flight clickers their Handoff.
+var cancelWait = Task.Delay(Timeout.Infinite, cancellation.Token);
 
 var pending = new List<Task>();
 try
@@ -104,7 +106,15 @@ try
         HttpListenerContext context;
         try
         {
-            context = await listener.GetContextAsync();
+            var accept = listener.GetContextAsync();
+            if (await Task.WhenAny(accept, cancelWait) != accept)
+            {
+                // Cancelled while idle: observe the abandoned accept, which Close faults below.
+                _ = accept.ContinueWith(static t => _ = t.Exception,
+                    TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously);
+                break;
+            }
+            context = await accept;
         }
         catch (Exception ex) when (ex is HttpListenerException or ObjectDisposedException or InvalidOperationException)
         {
@@ -112,14 +122,16 @@ try
         }
 
         pending.Add(Task.Run(() => HandleConnectionAsync(context)));
-        if (pending.Count >= 64) pending.RemoveAll(static task => task.IsCompleted); // bound the shutdown drain
+        if (pending.Count >= 64) pending.RemoveAll(static task => task.IsCompleted); // bound the drain list
     }
 }
 finally
 {
+    // Drain in-flight requests first — they still hold live connections and can write
+    // their real responses; Stop/Close afterwards would complete them with a default one.
+    try { await Task.WhenAll(pending); } catch { /* best-effort drain */ }
     listener.Stop();
     listener.Close();
-    try { await Task.WhenAll(pending); } catch { /* best-effort drain */ }
 }
 
 return 0;
@@ -133,13 +145,16 @@ async Task HandleConnectionAsync(HttpListenerContext context)
     ForwarderResponse response;
     try
     {
+        // Deliberately not linked to the shutdown token: a click that arrived before
+        // shutdown gets its Handoff instead of a bare default response (Ctrl+C waits
+        // out in-flight delays, bounded by --delay-seconds; SIGTERM does not).
         response = await handler.HandleAsync(
             new ForwarderRequest(request.HttpMethod, request.RawUrl ?? "/", remoteIp),
-            cancellation.Token);
+            CancellationToken.None);
     }
     catch (OperationCanceledException)
     {
-        return; // shutting down or the client hung up mid-delay; drop the connection
+        return; // the client hung up mid-delay; drop the connection
     }
     catch (Exception ex)
     {

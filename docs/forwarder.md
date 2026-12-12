@@ -31,7 +31,7 @@ Note: the delay and cloaking values saved in the desktop tool's settings do not 
   `netsh http add urlacl url=http://+:8080/ user=%USERNAME%`
   (run once, elevated). Or run the tool elevated, or use `--loopback` behind a proxy.
 - **Linux**: ports below 1024 need root or `setcap`; otherwise bind a high port and let a reverse proxy front it (below).
-- **systemd**: a unit with `Restart=always` is the usual standing setup; `systemctl stop` sends SIGTERM, which .NET handles natively. In an interactive terminal, Ctrl+C also shuts down cleanly (in-flight handoffs finish first). Note: when started in the background from a shell script, POSIX has the process ignore SIGINT — stop such a process with SIGTERM.
+- **systemd**: a unit with `Restart=always` is the usual standing setup; `systemctl stop` sends SIGTERM, which .NET handles natively (exit without waiting for in-flight handoffs). In an interactive terminal, Ctrl+C shuts down cleanly and first waits out any in-flight handoff — bounded by the configured delay. Note: when started in the background from a shell script, POSIX has the process ignore SIGINT — stop such a process with SIGTERM.
 
 ### TLS in front of it
 
@@ -60,10 +60,13 @@ Pick ranges for the scanners you want to hide from (e.g. published crawler egres
 
 ## Local smoke test
 
+From a repo checkout, `tools/probe-forwarder.sh` asserts all of this automatically — including shutdown behavior — and exits non-zero if any check fails.
+
+For a deployment you reach over the network, probe it directly:
+
 ```
-dotnet run --project MaskURL.Forwarder -- --loopback --port 18080 --delay-seconds 3
 curl -sS -o /dev/null -w '%{http_code} %{redirect_url} %{size_download} %{time_total}\n' \
-  'http://localhost:18080/deadbeef?encoded_url=https%3A%2F%2Ffiles.example.org%2Finvoice_439.exe&status=verified'
+  'https://<mask-host>/deadbeef?encoded_url=https%3A%2F%2Ffiles.example.org%2Finvoice_439.exe&status=verified'
 ```
 
-Expected: `302 https://files.example.org/invoice_439.exe 0 ~3.x` — delayed, redirected, no body. With `--cloaking --scanner-ranges 127.0.0.0/8` the same request returns an instant `200` with body `OK` and no redirect. Field-test the full click flow (email → link → payload) only after saving an operator-controlled Mask host; stock-template runs verify appearance only (`docs/testing.md`).
+Expected: `302 https://files.example.org/invoice_439.exe 0 ~<delay>` — delayed, redirected, no body. With cloaking on and your client IP inside `--scanner-ranges`, the same request returns an instant `200` with body `OK` and no redirect. Field-test the full click flow (email → link → payload) only after saving an operator-controlled Mask host; stock-template runs verify appearance only (`docs/testing.md`).

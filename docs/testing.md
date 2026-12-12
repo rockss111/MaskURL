@@ -14,7 +14,7 @@ If `URLSCAN_API_KEY` is set in the environment, the agent additionally submits t
 
 ## Forwarder probe (agent-run)
 
-After every change touching the Forwarder or the handoff flow, run the Local smoke test in `docs/forwarder.md` (loopback mode) and verify: `302`, the redirect target equal to the decoded Original URL, `0` body bytes, and a total time at or slightly above the configured delay — a silent delayed Handoff with no page. With `--cloaking --scanner-ranges 127.0.0.0/8` added, the same request must instead return an instant `200` with body `OK` and no redirect. Record what was observed in the change's closing commit message.
+After every change touching the Forwarder or the handoff flow, run `tools/probe-forwarder.sh`. It starts the Forwarder on loopback and asserts the expectations documented in `docs/forwarder.md` — silent delayed Handoff with no body, instant decoy for in-range scanners with the dwell reserved for clickers, clean SIGINT/SIGTERM shutdown including in-flight drain — printing PASS/FAIL per check and exiting non-zero if any fails. Record the probe's summary in the change's closing commit message.
 
 ## Known dead behavior with stock templates
 
