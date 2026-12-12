@@ -34,7 +34,7 @@ jobs:
       - name: Publish single-file self-contained Windows exe
         run: tools/publish-windows.sh dist
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: MaskURL-windows-exe
           path: dist/MaskURL.exe
@@ -47,7 +47,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Download packaged exe
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: MaskURL-windows-exe
           path: smoke
