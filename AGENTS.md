@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## Layout
+
+The solution lives under `MaskURL/`; run `dotnet build` and `dotnet test` from that directory. Projects: `MaskURL/` (WPF shell), `MaskURL.Core/` (generation logic — the single test seam), `MaskURL.Core.Tests/`, and `MaskURL.Cli/` (console surface for the docs/testing.md probe).
+
 ## Agent skills
 
 ### Issue tracker
