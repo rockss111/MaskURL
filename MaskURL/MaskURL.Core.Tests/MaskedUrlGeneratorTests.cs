@@ -73,10 +73,35 @@ public class MaskedUrlGeneratorTests
     [Theory]
     [InlineData("user@syskeys.xyz")]
     [InlineData("https://syskeys.xyz/x")]
-    public void Generate_rejects_malformed_mask_hosts_with_a_plain_language_message(string maskHost)
+    public void Generate_rejects_malformed_mask_hosts_end_to_end(string maskHost)
     {
-        var ex = Assert.Throws<ArgumentException>(
+        Assert.Throws<ArgumentException>(
             () => MaskedUrlGenerator.Generate("https://example.com/a", maskHost));
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    public void Generate_falls_back_to_stock_templates_when_the_saved_mask_host_is_empty(string savedMaskHost)
+    {
+        var masked = MaskedUrlGenerator.Generate("https://example.com/a", savedMaskHost);
+
+        Assert.Equal(MaskedUrlGenerator.DefaultMaskHost, new Uri(masked).Host);
+    }
+
+    [Fact]
+    public void ValidateMaskHost_accepts_bare_hosts_and_empty_means_stock_fallback()
+    {
+        MaskedUrlGenerator.ValidateMaskHost("syskeys.xyz");
+        MaskedUrlGenerator.ValidateMaskHost("");
+    }
+
+    [Theory]
+    [InlineData("user@syskeys.xyz")]
+    [InlineData("https://syskeys.xyz/x")]
+    public void ValidateMaskHost_rejects_malformed_hosts_with_a_plain_language_message(string maskHost)
+    {
+        var ex = Assert.Throws<ArgumentException>(() => MaskedUrlGenerator.ValidateMaskHost(maskHost));
 
         Assert.Contains("Mask host", ex.Message);
     }

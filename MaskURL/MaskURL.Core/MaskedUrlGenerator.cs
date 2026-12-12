@@ -26,13 +26,8 @@ public static class MaskedUrlGenerator
                 nameof(originalUrl));
         }
 
+        ValidateMaskHost(maskHost);
         maskHost = string.IsNullOrWhiteSpace(maskHost) ? DefaultMaskHost : maskHost.Trim();
-        if (!HostNamePattern.IsMatch(maskHost))
-        {
-            throw new ArgumentException(
-                "Enter a bare Mask host like syskeys.xyz — no https:// prefix, no path, and no @.",
-                nameof(maskHost));
-        }
 
         string perLinkToken = RandomHex(16);
         return $"https://{maskHost}/{RandomHex(8)}"
@@ -41,6 +36,20 @@ public static class MaskedUrlGenerator
             + $"&auth_token={perLinkToken}"
             + $"&cookie_id=ck_{RandomHex(6)}"
             + "&status=verified";
+    }
+
+    /// <summary>
+    /// Validates a Mask host as it would be saved: empty means “fall back to stock templates”;
+    /// otherwise a bare hostname — no scheme, no path, and no `@`.
+    /// </summary>
+    public static void ValidateMaskHost(string? maskHost)
+    {
+        if (!string.IsNullOrWhiteSpace(maskHost) && !HostNamePattern.IsMatch(maskHost.Trim()))
+        {
+            throw new ArgumentException(
+                "Enter a bare Mask host like syskeys.xyz — no https:// prefix, no path, and no @.",
+                nameof(maskHost));
+        }
     }
 
     private static bool IsAbsoluteHttpUrl(string value) =>

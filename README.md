@@ -46,9 +46,10 @@ https://apis.google.com/c9388f7f38e6f5c4?encoded_url=https%3A%2F%2Fyour-tunnel-u
 ## 📂 How to Use
 
 1. Open the tool.
-2. Paste your Original URL.
-3. Hit `Generate Masked URL`.
-4. Copy the Masked URL and use responsibly.
+2. Optionally save a Mask host once (`Save Mask host`); it persists beside the executable, and an empty field falls back to the stock templates.
+3. Paste your Original URL.
+4. Hit `Generate Masked URL`.
+5. Copy the Masked URL and use responsibly.
 
 ---
 

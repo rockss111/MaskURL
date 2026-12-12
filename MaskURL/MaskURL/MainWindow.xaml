@@ -6,7 +6,11 @@
         <TextBlock Text="Original URL:" Foreground="White" Margin="20,20,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
         <TextBox Name="txtOriginal" Margin="20,45,20,0" Height="30" VerticalAlignment="Top"/>
 
-        <Button Name="btnGenerate" Content="Generate Masked URL" Margin="20,90,20,0" Height="35" VerticalAlignment="Top" Click="btnGenerate_Click"/>
+        <TextBlock Text="Mask host:" Foreground="White" Margin="20,90,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+        <TextBox Name="txtMaskHost" Margin="20,115,20,0" Height="30" VerticalAlignment="Top"/>
+        <Button Name="btnSaveMaskHost" Content="Save Mask host" Margin="20,155,20,0" Height="30" VerticalAlignment="Top" Click="btnSaveMaskHost_Click"/>
+
+        <Button Name="btnGenerate" Content="Generate Masked URL" Margin="20,200,20,0" Height="35" VerticalAlignment="Top" Click="btnGenerate_Click"/>
 
         <TextBox Name="txtOutput" Margin="20,0,20,20" Height="30" IsReadOnly="True" Background="#2e2e2e" Foreground="Lime" BorderBrush="Gray"/>
     </Grid>
