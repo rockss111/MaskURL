@@ -3,15 +3,73 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="MASKURL Tool" Height="1000" Width="1000" ResizeMode="NoResize">
     <Grid Background="#1e1e1e">
-        <TextBlock Text="Original URL:" Foreground="White" Margin="20,20,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-        <TextBox Name="txtOriginal" Margin="20,45,20,0" Height="30" VerticalAlignment="Top"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-        <TextBlock Text="Mask host:" Foreground="White" Margin="20,90,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-        <TextBox Name="txtMaskHost" Margin="20,115,20,0" Height="30" VerticalAlignment="Top"/>
-        <Button Name="btnSaveMaskHost" Content="Save Mask host" Margin="20,155,20,0" Height="30" VerticalAlignment="Top" Click="btnSaveMaskHost_Click"/>
+        <StackPanel Grid.Row="0" Margin="20,20,20,0">
+            <TextBlock Text="Original URL:" Foreground="White"/>
+            <TextBox Name="txtOriginal" Height="30" Margin="0,5,0,0"/>
+        </StackPanel>
 
-        <Button Name="btnGenerate" Content="Generate Masked URL" Margin="20,200,20,0" Height="35" VerticalAlignment="Top" Click="btnGenerate_Click"/>
+        <StackPanel Grid.Row="1" Margin="20,10,20,0">
+            <TextBlock Text="Mask host:" Foreground="White"/>
+            <DockPanel Margin="0,5,0,0">
+                <Button DockPanel.Dock="Right" Name="btnSaveMaskHost" Content="Save Mask host" Width="140" Height="30" Click="btnSaveMaskHost_Click"/>
+                <TextBox Name="txtMaskHost" Height="30" Margin="0,0,10,0"/>
+            </DockPanel>
+        </StackPanel>
 
-        <TextBox Name="txtOutput" Margin="20,0,20,20" Height="30" IsReadOnly="True" Background="#2e2e2e" Foreground="Lime" BorderBrush="Gray"/>
+        <TabControl Grid.Row="2" Margin="20,15,20,20">
+            <TabItem Header="Single Masked URL">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Button Grid.Row="0" Name="btnGenerate" Content="Generate Masked URL" Height="35" Click="btnGenerate_Click"/>
+                    <TextBox Grid.Row="1" Name="txtOutput" Margin="0,10,0,0" IsReadOnly="True" Background="#2e2e2e" Foreground="Lime" BorderBrush="Gray" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Batch">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Recipients (one email address per line):" Foreground="White"/>
+                    <TextBox Grid.Row="1" Name="txtRecipients" Height="120" Margin="0,5,0,0" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                    <Button Grid.Row="2" Name="btnGenerateBatch" Content="Generate Batch" Height="35" Margin="0,10,0,0" Click="btnGenerateBatch_Click"/>
+
+                    <DataGrid Grid.Row="3" Name="gridBatch" Margin="0,10,0,0" AutoGenerateColumns="False" IsReadOnly="True" Background="#2e2e2e" Foreground="White" BorderBrush="Gray">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Recipient" Binding="{Binding Recipient}" Width="220"/>
+                            <DataGridTextColumn Header="Masked URL" Binding="{Binding MaskedUrl}" Width="*"/>
+                            <DataGridTemplateColumn Header="" Width="90">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="Copy" Click="btnCopyRow_Click"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <ListBox Grid.Row="4" Name="lstRejected" Margin="0,10,0,0" MaxHeight="90" Foreground="OrangeRed" BorderBrush="Gray" DisplayMemberPath="Message" Visibility="Collapsed"/>
+
+                    <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Name="btnCopyList" Content="Copy plain list" Width="140" Height="30" Click="btnCopyList_Click"/>
+                        <Button Name="btnExportList" Content="Export .txt…" Width="120" Height="30" Margin="10,0,0,0" Click="btnExportList_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
     </Grid>
 </Window>

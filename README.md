@@ -10,6 +10,7 @@
 ## 🚀 Features
 
 - 🎭 Hides the Original URL in a percent-encoded Encoded destination parameter on a trusted-appearing Mask host — no userinfo (`@`) trick, plus cosmetic Trust parameters and a fresh Per-link token on every link
+- 📦 Batch mode: paste one recipient per line and get exactly one uniquely tokenized Masked URL per recipient, with per-row copy and plain-list export (one URL per line) for mail-sending workflows; bad rows are rejected individually with a plain-language message
 - 🧼 Clean WPF GUI with XAML design (C#)
 - 🧠 Smart formatting to prevent broken URLs
 - ⚠️ Warns users about malformed inputs
@@ -48,15 +49,14 @@ https://apis.google.com/c9388f7f38e6f5c4?encoded_url=https%3A%2F%2Fyour-tunnel-u
 1. Open the tool.
 2. Optionally save a Mask host once (`Save Mask host`); it persists beside the executable, and an empty field falls back to the stock templates.
 3. Paste your Original URL.
-4. Hit `Generate Masked URL`.
-5. Copy the Masked URL and use responsibly.
+4. For one link, hit `Generate Masked URL` and copy it.
+5. For one link per mailbox, open the `Batch` tab, paste recipients (one email address per line), and hit `Generate Batch`; copy a single row with its `Copy` button, or use `Copy plain list` / `Export .txt…` for a one-URL-per-line list.
 
 ---
 
 ## 💡 Future Additions
 
 - 🔗 TinyURL/Short URL API support
-- 📋 Copy-to-clipboard button
 - 🌐 Web version (maybe 👀)
 
 ---

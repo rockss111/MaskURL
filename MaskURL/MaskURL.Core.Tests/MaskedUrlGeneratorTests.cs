@@ -131,6 +131,117 @@ public class MaskedUrlGeneratorTests
         Assert.DoesNotContain("Exception", ex.Message);
     }
 
+    [Fact]
+    public void GenerateBatch_produces_exactly_one_masked_url_per_recipient()
+    {
+        var batch = MaskedUrlGenerator.GenerateBatch(
+            "https://example.com/payload.exe",
+            new[] { "alice@example.com", "bob@example.com", "carol@example.com" });
+
+        Assert.Equal(3, batch.Links.Count);
+        Assert.All(batch.Links, link =>
+        {
+            var uri = new Uri(link.MaskedUrl);
+            Assert.Equal("https", uri.Scheme);
+            Assert.Equal(MaskedUrlGenerator.DefaultMaskHost, uri.Host);
+            Assert.Equal("https://example.com/payload.exe", QueryParam(link.MaskedUrl, "encoded_url"));
+        });
+    }
+
+    [Fact]
+    public void GenerateBatch_gives_every_link_a_distinct_per_link_token_within_and_across_batches()
+    {
+        var recipients = Enumerable.Range(0, 200).Select(i => $"user{i}@example.com");
+
+        var first = MaskedUrlGenerator.GenerateBatch("https://example.com/payload.exe", recipients);
+        var second = MaskedUrlGenerator.GenerateBatch("https://example.com/payload.exe", recipients);
+
+        var tokens = first.Links.Concat(second.Links)
+            .Select(link => QueryParam(link.MaskedUrl, "auth_token"))
+            .ToList();
+        Assert.Equal(400, tokens.Count);
+        Assert.All(tokens, token => Assert.False(string.IsNullOrWhiteSpace(token), "Missing Per-link token"));
+        Assert.Equal(tokens.Count, tokens.Distinct().Count());
+
+        var urls = first.Links.Concat(second.Links).Select(link => link.MaskedUrl).ToList();
+        Assert.Equal(urls.Count, urls.Distinct().Count());
+    }
+
+    [Fact]
+    public void GenerateBatch_rejects_bad_recipient_rows_per_recipient_with_a_plain_language_message()
+    {
+        var batch = MaskedUrlGenerator.GenerateBatch(
+            "https://example.com/payload.exe",
+            new[] { "alice@example.com", "not an email", "", "bob@@example.com" });
+
+        Assert.Single(batch.Links);
+        Assert.Equal("alice@example.com", batch.Links[0].Recipient);
+
+        Assert.Equal(2, batch.Rejected.Count);
+        Assert.Equal(new[] { "not an email", "bob@@example.com" }, batch.Rejected.Select(r => r.Recipient));
+        Assert.All(batch.Rejected, rejected =>
+        {
+            Assert.Contains("email address", rejected.Message);
+            Assert.DoesNotContain("Exception", rejected.Message);
+        });
+    }
+
+    [Fact]
+    public void GenerateBatch_exports_one_masked_url_per_line_in_batch_order()
+    {
+        var batch = MaskedUrlGenerator.GenerateBatch(
+            "https://example.com/payload.exe",
+            new[] { "alice@example.com", "bad row", "bob@example.com" });
+
+        string[] lines = batch.ToPlainList().Split('\n');
+
+        Assert.Equal(2, lines.Length);
+        Assert.Equal(batch.Links[0].MaskedUrl, lines[0]);
+        Assert.Equal(batch.Links[1].MaskedUrl, lines[1]);
+    }
+
+    [Fact]
+    public void GenerateBatch_honors_the_saved_mask_host_and_falls_back_to_stock_when_empty()
+    {
+        var overridden = MaskedUrlGenerator.GenerateBatch(
+            "https://example.com/a", new[] { "a@example.com" }, "syskeys.xyz");
+        Assert.Equal("syskeys.xyz", new Uri(overridden.Links[0].MaskedUrl).Host);
+
+        var fallback = MaskedUrlGenerator.GenerateBatch(
+            "https://example.com/a", new[] { "a@example.com" }, "");
+        Assert.Equal(MaskedUrlGenerator.DefaultMaskHost, new Uri(fallback.Links[0].MaskedUrl).Host);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("not a url")]
+    public void GenerateBatch_rejects_a_bad_original_url_with_a_plain_language_message(string input)
+    {
+        var ex = Assert.Throws<ArgumentException>(() =>
+            MaskedUrlGenerator.GenerateBatch(input, new[] { "a@example.com" }));
+
+        Assert.Contains("Original URL", ex.Message);
+        Assert.DoesNotContain("Exception", ex.Message);
+    }
+
+    [Fact]
+    public void GenerateBatch_rejects_malformed_mask_hosts()
+    {
+        Assert.Throws<ArgumentException>(() =>
+            MaskedUrlGenerator.GenerateBatch("https://example.com/a", new[] { "a@example.com" }, "user@syskeys.xyz"));
+    }
+
+    [Fact]
+    public void GenerateBatch_treats_null_rows_like_blank_rows()
+    {
+        var batch = MaskedUrlGenerator.GenerateBatch(
+            "https://example.com/payload.exe",
+            new string?[] { null, "alice@example.com", "  " }!);
+
+        Assert.Single(batch.Links);
+        Assert.Empty(batch.Rejected);
+    }
+
     private static string QueryParam(string url, string name)
     {
         var query = System.Web.HttpUtility.ParseQueryString(new Uri(url).Query);
